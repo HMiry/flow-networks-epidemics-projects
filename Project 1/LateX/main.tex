@@ -1,0 +1,701 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Packages
+\documentclass[10pt, a4paper]{article}
+\usepackage[top=2.7cm, bottom=3.7cm, left=2.5cm, right=3cm]{geometry}
+\usepackage{amsmath,amsthm,amsfonts,amssymb,amscd, fancyhdr, color, comment, graphicx, environ}
+\usepackage{float}
+\usepackage{mathrsfs}
+\usepackage[math-style=ISO]{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage{lastpage}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{fancyhdr}
+\usepackage{indentfirst}
+\usepackage{listings}
+\usepackage{sectsty}
+\usepackage{thmtools}
+\usepackage{shadethm}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{svg}
+\usepackage[linguistics]{forest}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Environment setup
+\mdfsetup{skipabove=\topskip,skipbelow=\topskip}
+\newrobustcmd\ExampleText{%
+An \textit{inhomogeneous linear} differential equation has the form
+\begin{align}
+L[v ] = f,
+\end{align}
+where $L$ is a linear differential operator, $v$ is the dependent
+variable, and $f$ is a given non−zero function of the independent
+variables alone.
+}
+\mdfdefinestyle{theoremstyle}{%
+linecolor=white,linewidth=0pt,%
+frametitlerule=false,%
+frametitlebackgroundcolor=white,
+innertopmargin=\topskip,
+}
+\mdtheorem[style=theoremstyle]{Problem}{Problem}
+\newenvironment{Solution}{\textbf{Solution.}}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Fill in the appropriate information below
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}     
+\newcommand\course{Network Dynamics, and Learning}                  % <-- course name   
+\newcommand\hwnumber{01TXLSM}                % <-- homework number
+\newcommand\Information{Hojjat Miryavifard-s334026\\
+Sadjad Zamani-s331775}                   % <-- personal information
+\newcommand\Sno{ \\ 
+}
+%\newcommand\Sno{M}            % <-- personal information
+%\newcommand\Infor{S}
+\newcommand\Ddate{2024-2025}                   % <--date
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Page setup
+\pagestyle{fancy}
+\headheight 45pt
+\lhead{\textbf{Homework(1) 2024-2025}}
+\rhead{\includegraphics[width=1.5cm]{pic/polito_logo_2021_blu.jpg}}
+\lfoot{}
+\pagenumbering{arabic}
+\cfoot{\small\thepage}
+\rfoot{}
+\headsep 1.2em
+\renewcommand{\baselinestretch}{1.25}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Add new commands here
+\renewcommand{\labelenumi}{\alph{enumi})}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Mod}{Mod} 
+\renewcommand\lstlistingname{Algorithm}
+\renewcommand\lstlistlistingname{Algorithms}
+\def\lstlistingautorefname{Alg.}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newtheorem{case}{Case}
+\newcommand{\assign}{:=}
+\newcommand{\infixiff}{\text{ iff }}
+\newcommand{\nobracket}{}
+\newcommand{\backassign}{=:}
+\newcommand{\tmmathbf}[1]{\ensuremath{\boldsymbol{#1}}}
+\newcommand{\tmop}[1]{\ensuremath{\operatorname{#1}}}
+\newcommand{\tmtextbf}[1]{\text{{\bfseries{#1}}}}
+\newcommand{\tmtextit}[1]{\text{{\itshape{#1}}}}
+
+\newenvironment{itemizedot}{\begin{itemize} \renewcommand{\labelitemi}{$\bullet$}\renewcommand{\labelitemii}{$\bullet$}\renewcommand{\labelitemiii}{$\bullet$}\renewcommand{\labelitemiv}{$\bullet$}}{\end{itemize}}
+\catcode`\<=\active \def<{
+\fontencoding{T1}\selectfont\symbol{60}\fontencoding{\encodingdefault}}
+\catcode`\>=\active \def>{
+\fontencoding{T1}\selectfont\symbol{62}\fontencoding{\encodingdefault}}
+\catcode`\<=\active \def<{
+\fontencoding{T1}\selectfont\symbol{60}\fontencoding{\encodingdefault}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Begin now!
+
+
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        \vspace*{3cm}
+            
+        \Huge
+        \textbf{Homework 1}
+
+        \vspace{2cm}
+        \course
+        
+        \vspace{1cm}
+        \Large
+        \hwnumber
+            
+        \vspace{1.5cm}
+        \Large
+      
+        \textbf{\Information}                      % <-- author
+
+        \vspace{0.5cm}
+%        \Large
+        \textbf{\Sno}                      % <-- author
+        \vspace{0.4cm}
+        
+%         \textbf{\Infor}                      % <-- author           
+        \vspace{0.4cm}
+
+%         \textbf{\Snoo}                      % <-- author
+        \vfill
+          
+        \vspace{1cm}
+            
+        \includegraphics[width=0.2\textwidth]{pic/polito_logo_2021_blu.jpg}
+        \\
+        
+        \Large
+        
+%        \today
+        \textbf{\Ddate}                      % <-- author
+            
+    \end{center}
+\end{titlepage}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Start the assignment now
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%New problem
+\newpage
+\subsubsection *{}
+
+\section*{Introduction}
+This homework explores fundamental concepts in network dynamics and learning through three comprehensive exercises. The exercises are designed to apply theoretical principles from network flow, bipartite matching, and traffic optimization in practical scenarios, utilizing max-flow algorithms, optimization strategies, and equilibrium analysis.
+
+In the \textbf{first} exercise, we focus on maximizing throughput in a flow network by strategically distributing extra capacity across network edges. This exercise provides insight into how capacity allocation can influence overall network efficiency and highlights methods to optimize flow between a source and a destination under various constraints.
+
+\noindent The \textbf{second} exercise examines bipartite matching, specifically applying max-flow techniques to solve a perfect matching problem. This section delves into Hall's Marriage Theorem to determine matching feasibility, as well as resource allocation when multiple units are available. The practical applications of bipartite matching are underscored, demonstrating its relevance in assignment and scheduling problems.
+
+\noindent The \textbf{third} exercise involves traffic network optimization, specifically in the context of a simplified highway network. Here, we calculate shortest paths, maximum flow, and social optimum solutions for traffic management, then explore toll implementations to achieve Wardrop equilibrium. This section emphasizes real-world traffic modeling, demonstrating how network dynamics influence congestion and travel efficiency.
+
+
+\section*{Exercise 1: Cut-Set}
+\noindent In this exercise, we explore a flow network represented by a directed graph \( G = (V, E) \), with nodes \( V = \{o, a, b, c, d\} \) and directed edges \( E \) with specified capacities. The nodes represent points in the network, where \( o \) is the source, and \( d \) is the destination. Each edge has a capacity, representing the maximum amount of flow that can pass through it. figure \ref{fig:ex1} shows the discussed graph.
+\noindent The network is initialized with the following edges and their respective \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{ex1.png}
+    \caption{Flow Network and Edge Capacities}
+    \label{fig:ex1}
+\end{figure}
+
+\clearpage
+
+\subsection*{Part (a): Minimum Cut Analysis}
+A cut is defined as a partition of nodes into two sets, \( \{U, U^C\} \), where \( o \in U \) and \( d \in U^C \). The capacity of a cut \( \{U, U^C\} \) is calculated as:
+\[
+C_{U} = \sum_{i \in U}\sum_{j \in U^C} c(i,j)
+\]
+where \( c(i,j) \) represents the capacity of the edge from node \( i \) to node \( j \). The objective of finding the \textit{minimum cut} is to determine the smallest aggregate capacity \( C_{U} \) for any partition \( \{U, U^C\} \) that separates \( o \) from \( d \). Because there are 4 nodes that could either belong to $U$ or $U^C$, we have total of $2^4$ different cuts.
+We examine each cut to determine the minimum cut capacity:
+
+\begin{itemize}
+    \item Cut partition: \( \{ \text{'o'} \}, \{\text{'a', 'b', 'd', 'c'} \} \) → Cut capacity: 6
+    \item Cut partition: \( \{ \text{'a', 'o'} \}, \{\text{'b', 'd', 'c'} \} \) → Cut capacity: 6
+    \item Cut partition: \( \{ \text{'b', 'o'} \}, \{\text{'a', 'd', 'c'} \} \) → Cut capacity: 8
+    \item Cut partition: \( \{ \text{'o', 'c'} \}, \{\text{'a', 'b', 'd'} \} \) → Cut capacity: 7
+    \item Cut partition: \( \{ \text{'a', 'b', 'o'} \}, \{\text{'d', 'c'} \} \) → Cut capacity: 7
+    \item Cut partition: \( \{ \text{'a', 'o', 'c'} \}, \{\text{'b', 'd'} \} \) → Cut capacity: 7
+    \item Cut partition: \( \{ \text{'b', 'o', 'c'} \}, \{\text{'a', 'd'} \} \) → Cut capacity: 6
+    \item \textbf{Cut partition:} \( \{ \text{'a', 'b', 'o', 'c'} \}, \{\text{'d'} \} \) → \textbf{Cut capacity: 5}
+\end{itemize}
+
+According to the \textbf{Max-Flow Min-Cut Theorem}, the minimum cut capacity is equal to the maximum flow that can be sent from \( o \) to \( d \) under the current capacity constraints. Thus, the minimum cut capacity provides an efficient way to identify the maximum throughput of the network.
+
+\subsubsection*{Procedure and Example}
+
+Using "NetworkX" library, we can calculate the minimum cut capacity and identify the corresponding cut partition that achieves this capacity. The following Python code demonstrates how to compute the minimum cut capacity:
+
+\begin{lstlisting}[language=Python, numbers=none]
+min_cut_capacity, min_cut = nx.algorithms.flow.minimum_cut(G, 'o', 'd')
+print("Minimum cut capacity:", min_cut_capacity) # 5
+print("Minimum cut partitions:", min_cut) # ({'a', 'o', 'b', 'c'}, {'d'})
+\end{lstlisting}
+
+To validate this result, we can also calculate the maximum flow from \( o \) to \( d \):
+
+\begin{lstlisting}[language=Python, numbers=none]
+max_flow = nx.maximum_flow_value(G, 'o', 'd')
+print("Maximum flow value:", max_flow) # 5
+\end{lstlisting}
+
+\textbf{Example of Minimum Cut Calculation} \\
+Among these cuts, the partition \( \{ \text{'a', 'b', 'o', 'c'} \}, \{\text{'d'} \} \) has the minimum cut capacity of 5. This implies that the smallest set of edges that, if removed, would disconnect \( o \) from \( d \) has a total capacity of 5 units. According to the \textbf{Max-Flow Min-Cut Theorem}, this minimum cut capacity is also the maximum flow value that can be achieved from \( o \) to \( d \).
+
+\subsection*{Part (b): Distributing Extra Capacity to Maximize Throughput}
+We are given extra capacity (\( x > 0 \)) to distribute among the existing edges of our flow network, with the objective of maximizing the throughput from node \( o \) (source) to node \( d \) (destination).
+To maximize the flow, we need to identify the bottlenecks in the network and allocate the extra capacity strategically to overcome these bottlenecks. A bottleneck is an edge whose capacity limits the maximum flow through a particular path from \( o \) to \( d \).
+
+The maximum flow from \( o \) to \( d \) is the one calculated by the capacity of it's min-cut. Initially there are 3 paths and the maximum flow in each path is determined by the minimum capacity of it's edges.
+
+- \textbf{Path 1:} \( o \rightarrow a \rightarrow d \)
+  - Capacities: \( c(o, a) = 3 \), \( c(a, d) = 2 \)
+  - Flow: \( \min(3, 2) = 2 \) units
+
+- \textbf{Path 2:} \( o \rightarrow b \rightarrow d \)
+  - Capacities: \( c(o, b) = 3 \), \( c(b, d) = 2 \)
+  - Flow: \( \min(3, 2) = 2 \) units
+
+- \textbf{Path 3:} \( o \rightarrow b \rightarrow c \rightarrow d \)
+  - Capacities: \( c(o, b) = 3 \), \( c(b, c) = 3 \), \( c(c, d) = 1 \)
+  - Flow: \( \min(3, 3, 1) = 1 \) unit
+
+Therefore, the initial maximum flow when $x = 0 $ is:
+\[
+\quad F(0) = 2 + 2 + 1 = 5 \text{ units}
+\]
+As we are given extra capacity (\( x \geq 0 \)), we need to decide how to distribute it among the edges to increase the maximum flow from \( o \) to \( d \). At each step, we temporarily add +1 capacity to the limiting edges( edges in the  min cut-set(s)), and we allocate this capacity to add edge only if it results in increase of the overall capacity of the whole network.
+
+\textbf{First Few Steps of Allocation of Extra Capacity}
+
+1. \textbf{For \( x = 1 \):}
+We have 1 unit of extra capacity and we can allocate it to either of edges that pass through the partitions made by the minimum cut-set. In this case it's one of $\{e2, e4, e6 \}$. Here we choose $e2$
+
+2. \textbf{For \( x = 2 \):}
+After increasing the capacity of $e2$ by 1, three of the cut-sets will have the same maximum flow which is 6. And these cut-sets and their outgoing edges are:
+\begin{itemize}
+ \item $\{o\}$ : $\{e1, e3\}$
+ \item $\{o, b, c\}$ : $\{e1, e4, e6\}$
+ \item $\{o, a, b, c\}$ : $\{e2, e4, e6\}$
+\end{itemize}
+And because their limiting edges don't intersect in a single edge, no matter the edge that we choose, it's not possible to increase the throughput of the whole network with only increasing a capacity of one edge here so the total throughput  remains 6. We added the extra capacity to $e2$.
+
+3. \textbf{For \( x = 3 \):}
+At this step again there are two cut-sets are the bottlenecks of the network:
+\begin{itemize}
+    \item $\{o\}$ : $\{e1, e3\}$
+ \item $\{o, b, c\}$ : $\{e1, e4, e6\}$
+\end{itemize}
+The additional capacity can be assigned to $e1$ and this will increase the total network flow to 7.
+
+4. \textbf{For \(x \geq 4\):} After this the network flow increase by 1 unit for every 2 capacities that we assign to the edges(Figure \ref{fig1a} show the plot ).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{ex1a.jpg}
+    \caption{Maximum Throughput \( F(x) \) as a Function of Extra Capacity \( x \)}
+    \label{fig1a}
+\end{figure}
+
+\subsection*{Part (c)}
+
+In this part, we are given the opportunity to add a new directed edge $e_8$ with capacity $c_8 = 1$ to the network. Additionally, we have $x > 0$ extra units of capacity that can be distributed among the edges, including $e_8$. Our goal is to determine where to add the new edge and how to allocate the extra capacity to maximize the throughput from node $o$ (origin) to node $d$ (destination).
+
+To address this problem, we considered two approaches:
+
+\subsubsection*{Approach 1:}
+The new edge $e8$ is added directly from \textbf{o} to \textbf{d}.
+In this case, $e8$ will be a member of all cuts that separate \textbf{o} from \textbf{d}. Therefore, any extra capacity allocated to $e8$ will directly contribute to the throughput from \textbf{o} to \textbf{d}. And the flow from the rest of the network remains as it was, contributing 5 units to throughput.
+\[F(x) = 5 + x.\]
+This relationship is linear, indicating a consistent improvement in throughput with each unit of extra capacity.
+
+\subsubsection*{Approach 2: Distributing extra capacity equally among all edges}
+
+We can place the new edge $e8$ between any pair of nodes that do not already have a direct edge between them. In this case, for the extra capacity, we will check all existing edges, including the new edge $e8$. The extra capacity will be added only if that increases the throughput from \textbf{o} to \textbf{d}.
+
+For example we added the edge $e8$ between nodes \textbf{o} and \textbf{c}. 
+
+Upon analyzing this approach, we observed that the maximum flow follows the staircase pattern we saw earlier.
+
+\subsubsection*{Comparison and Conclusion}
+Adding an edge directly from the source to the destination consistently yields higher throughput and more predictable performance improvements. In contrast, placing the edge elsewhere results in variable gains and a lower maximum throughput, possibly due to existing network constraints or inefficiencies.
+
+Therefore, to maximize the flow, we choose the first approach, allocating all extra capacity to the new edge $e_8$ between $o$ and $d$. Figure \ref{fig:ex1c} illustrates the difference between the two approaches.
+
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ex1c1.png}
+    \end{minipage}
+    \hspace{0.05\textwidth}
+    \begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ex1c2.png}
+    \end{minipage}
+    \caption{Maximum Throughput vs. Extra Capacity Units $x$ for both approaches}
+    \label{fig:ex1c}
+\end{figure}
+
+\clearpage
+
+\section*{Exercise 2}
+In this exercise, we have a set of people \(\{a_1, a_2, a_3, a_4\}\) and a set of foods \(\{b_1, b_2, b_3, b_4\}\). Each person is interested in a subset of foods: \(a_1 \rightarrow \{b_1, b_2\}\), \(a_2 \rightarrow \{b_2, b_3\}\), \(a_3 \rightarrow \{b_1, b_4\}\), \(a_4 \rightarrow \{b_1, b_2, b_4\}\)
+
+% \begin{itemize}
+%     \item \(a_1 \rightarrow \{b_1, b_2\}\)
+%     \item \(a_2 \rightarrow \{b_2, b_3\}\)
+%     \item \(a_3 \rightarrow \{b_1, b_4\}\)
+%     \item \(a_4 \rightarrow \{b_1, b_2, b_4\}\)
+% \end{itemize}
+
+To solve this problem, we represent it as a bipartite graph \(G = (V, E)\), where the set of nodes \(V\) is divided into two disjoint sets: people (\(A\)) and foods (\(B\)). An edge \((a_i, b_j) \in E\) exists if person \(a_i\) is interested in food \(b_j\). We model the constraints of each part by changing the capacity of the links.
+
+\begin{itemize}
+    \item We introduce a \textit{source node} \(s\) and a \textit{sink node} \(d\).
+    \item Directed edges are added from the source \(s\) to every person \(a_i \in A\) and from each food \(b_j \in B\) to the sink \(d\).
+    \item At each part, we model the constraints of the problem by setting the capacities of the edges.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.35\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ex2.jpg}
+        \caption{Bipartite graph \(G\) showing people and their food interests.}
+    \end{minipage}
+    \hspace{0.01\textwidth}
+    \raisebox{5.8 \height}{\huge\(\Rightarrow\)}
+    \hspace{0.01\textwidth}
+    \begin{minipage}[t]{0.35\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2b.jpg}
+        \caption{Transformed graph with added source \(s\) and sink \(d\).}
+    \end{minipage}
+    \label{fig:initial_graphs}
+\end{figure}
+
+\clearpage
+
+\subsection*{Part (a)}
+The goal is to determine if a \textbf{perfect matching} exists, i.e., if every person can be uniquely matched to one food. To determine if a perfect matching exists, we set the capacities of all the edges to 1. The maximum flow \(f(s, d)\) from source \(s\) to sink \(d\) represents the maximum number of one-to-one matches that can be made between people and foods. If the value of the maximum flow \(f_{\text{max}}\) equals the number of people, \(|A| = 4\), then a perfect matching exists, meaning every person can be matched to one food. Otherwise, no perfect matching exists. Figure \ref{fig:ex2a} better shows such matching.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{ex2a.png}
+    \caption{graph with perfect matching highlighted.}
+    \label{fig:ex2a}
+\end{figure}
+
+\clearpage
+
+\subsection*{Part (b)}
+
+In this part of the exercise, we assume that there are multiple portions of each food available, with the portion distribution being $(2, 3, 2, 2)$ for foods $\{b_1, b_2, b_3, b_4\}$ respectively. Each person can take an arbitrary number of different foods, and we are interested in establishing how many portions can be assigned in total using a max-flow analogy.
+
+To model this scenario, we set the capacity of the edges that connect the $s$ to $a_i$ infinity, as there are no limits on the number of portions each person can take. The edges from each person \(a_i\) to the foods \(b_j\) that they are interested in, has a capacity of 1, indicating that each person can take at most one portion of each food type they are interested in. The edges from each food \(b_j\) to the sink node \(d\) represent the availability of portions for each food, set according to the portion distribution $(2, 3, 2, 2)$.
+Figure \ref{fig:ex2b} shows the maximum flow in this case:
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{ex2b.png}
+    \caption{Flow distribution of part-b}
+    \label{fig:ex2b}
+\end{figure}
+
+\clearpage
+
+\subsection*{Part (c)}
+
+In this part of the exercise, we consider a new scenario where person $a_1$ wants 3 portions of food, while individuals $a_2, a_3, a_4$ each want 2 portions of food. Additionally, each person can take multiple portions of the same food. The distribution of the available portions of each food type remains $(2, 3, 2, 2)$ for foods $\{b_1, b_2, b_3, b_4\}$ respectively. The objective is to determine how many portions of food can be assigned in total using a max-flow approach.
+
+To model this scenario, we set the capacity of the edges that connect the $s$ to $a_i$ to their respective wanted portions.. The edges from each person \(a_i\) to the foods \(b_j\) that they are interested in, is infinite because there is no limit in how many portions of each food any person could take. The edges from each food \(b_j\) to the sink node \(d\) represent the availability of portions for each food, set according to the portion distribution $(2, 3, 2, 2)$.
+
+\textbf{Observation:} We could argue that because there exists a perfect matching between the people and the foods in this graph, we could always exploit all the food and the total portions of food assigned is equal to the total of portions available.
+Figure \ref{fig:ex2c} shows that the flows coincide with the perfect match we had in part a.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{ex2c.png}
+    \caption{Flow Distribution of part-c}
+    \label{fig:ex2c}
+\end{figure}
+
+\clearpage
+
+
+\section*{Exercise 3}
+
+In this exercise, we analyze the highway network in Los Angeles. The network consists of nodes representing intersections and links representing highway segments connecting those intersections. The approximate highway network is shown below:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{ex3.jpg}
+    \caption{The highway network in Los Angeles.}
+    \label{fig:highway_map}
+\end{figure}
+
+We are given:
+
+\begin{itemize}
+    \item \textbf{Node-Link Incidence Matrix} ($B$): The matrix representing the network, with rows associated with nodes (intersections) and columns associated with links (segments). Each column of $B$ has $+1$ in the row corresponding to the tail node of the link $e_i$ and $-1$ in the row corresponding to the head node of the link $e_i$. This matrix is provided in the file \texttt{traffic.mat}.
+    \item \textbf{Maximum Flow Capacities} ($c_{e_i}$): Each link $e_i$ has a capacity $c_{e_i}$, which represents the maximum number of vehicles that can pass through that link. The capacities are provided as a vector in the file \texttt{capacities.mat}.
+    \item \textbf{Minimum Travel Times} ($l_{e_i}$): Each link $e_i$ also has a minimum travel time $l_{e_i}$, representing the time experienced by drivers when the road is empty. These times are provided in the file \texttt{traveltime.mat} and are calculated by dividing the length of the segment by the assumed speed limit (60 mph).
+    \item \textbf{Flow Vector} ($f$): The flow vector for each link in the network is provided in the file \texttt{flow.mat}. This vector contains the current flow values for each link $e_i$ in the network.
+\end{itemize}
+
+To model congestion on the links, we use the delay function:
+
+\[
+\tau_e(f_e) = \frac{l_e}{1 - f_e/c_e}, \quad 0 \leq f_e < c_e
+\]
+
+where $f_e$ is the flow on link $e$. If $f_e \geq c_e$, the delay is considered $+\infty$, indicating congestion beyond capacity.
+
+\subsection*{Part (a)}
+
+Find the shortest path between nodes 1 and 17. This is equivalent to the fastest path (i.e., the path with the shortest traveling time) in an empty network. To solve this problem, we utilize the NetworkX library, which provides the shortest path algorithm. This algorithm calculates the shortest path by considering several parameters:
+
+\begin{itemize}
+    \item \textbf{Source}: The starting node (in this case, node 1, representing Santa Monica).
+    \item \textbf{Target}: The ending node (in this case, node 17, representing Santa Ana).
+    \item \textbf{Weight}: The travel time for each link (represented by the values in the \texttt{traveltime} vector).
+    \item \textbf{Method}: The default algorithm used is Dijkstra's algorithm, but NetworkX supports other methods as well.
+\end{itemize}
+
+Alternatively, this problem could be reinterpreted as an optimization problem:
+\[
+\min_{} \sum_{e \in E} l_e
+\]
+
+% where: \\
+% - \(f^*\) is the optimal flow vector, \\
+% - \(f \in \mathbb{R}_+^E\) indicates that the flow \(f\) is non-negative on all edges \(e \in E\), \\
+% - \(Bf = \nu\) represents the mass conservation constraint, \\
+% - \(\nu = (1, 0, \dots, 0, -1)\) is the exogenous flow vector, where +1 is set at the source (node 1) and -1 at the sink (node 17), \\
+% - \(\psi_e(f_e)\) is the cost function associated with the flow on edge \(e\), such as travel time or congestion.
+
+The shortest path from node 1 to node 17 is:
+$\gamma = \{1, 2, 3, 9, 13, 17\}$. And the total travel time for this path is: 0.559833 Time units.(\ref{fig:ex3a})
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{ex3a.jpg}
+    \caption{Highway network graph with the shortest path between node 1 (Santa Monica) and node 17 (Santa Ana) highlighted in red.}
+    \label{fig:ex3a}
+\end{figure}
+
+\subsection*{Part (b)}
+
+In this part of the exercise, we aim to determine the maximum flow between node 1 (Santa Monica) and node 17 (Santa Ana). The maximum flow problem helps us find the highest possible flow that can be transmitted from the source node to the sink node, while respecting the capacity limits of each link within the network. The capacity constraints on the edges represent the maximum allowable flow through that connection. \\
+We find that the maximum flow value between nodes 1 and 17 is \textbf{22448 units}. Figure \ref{fig:ex3c} illustrates the flow distribution and the congested links. In this case the network is using edges \{1, 5\} at their full capacity. And they are the bottlenecks of the network.
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{ex3c.png}
+    \caption{Flow Distribution in the Highway Network between node 1 (Santa Monica) and node 17 (Santa Ana).}
+    \label{fig:ex3c}
+\end{figure}
+
+
+\subsection*{Part (c)}
+
+Given the flow vector in \texttt{flow.mat}, compute the external inflow \( \nu \) satisfying \( Bf = \nu \).
+
+Recall that in this case, the vector \( f \) is not the flow vector that has been calculated in the previous points but given by the problem. To solve this point, all we need to do is to apply matrix multiplication between \( B \) and \( f \) using the `@` notation, and we obtain the following vector:
+
+$
+\begin{bmatrix}
+16282 & 9094 & 19448 & 4957 & -746 & 4768 & 413 & -2 & -5671 \\
+1169 & -5 & -7131 & -380 & -7412 & -7810 & -3430 & -23544
+\end{bmatrix}
+$
+\\
+
+Notice that the sum of all the elements satisfies the condition: $\sum_{i \in V} \nu_i = 0$
+
+As stated by the for the rest of the exercises we set the exogenous flow as $\nu = [16282, \dots, -16282 ]$
+
+\subsection*{Part (d)}
+
+The objective of Part (d) is to determine the \textit{social optimum flow} \( f^* \) that minimizes the total congestion cost across the network. This cost function models how delay increases non-linearly as flow approaches each link's capacity.
+
+The total congestion cost is defined as:
+
+\[
+\text{Total Congestion Cost} = \sum_{e \in E} \left( \frac{l_e c_e}{1 - \frac{f_e}{c_e}} - l_e c_e \right)
+\]
+
+where \( f_e \) represents the flow on link \( e \), \( l_e \) is the free-flow travel time for link \( e \), and \( c_e \) is the capacity of link \( e \). The term \( \tau_e(f_e) = \frac{l_e}{1 - f_e / c_e} \) captures the congestion-induced delay on each link, which increases non-linearly as \( f_e \) nears \( c_e \).
+
+\textbf{Constraints} for this optimization are defined by:
+
+
+\[
+f^* = \arg \min_{} \sum_{e \in E} \psi_e(f_e) \quad \text{where} \quad Bf = \nu, \quad f \geq 0, \quad f \leq C
+\]
+
+
+\textbf{Optimization and Implementation} is done using CVXPY, setting up the objective function as:
+
+\[
+\text{Objective} = \sum_{e \in E} \left( \frac{l_e c_e}{1 - \frac{f_e}{c_e}} - l_e c_e \right)
+\]
+
+The results indicate that the optimal flow configuration \( f^* \) is achieved with the following values:
+
+\[
+\text{Social Optimum Flow} \quad f^{*}: [6374.59, 5665.44, 2904.7, ..., 4899.87, 4899.87]
+\]
+\[
+\text{Optimal Cost:} \quad 23997.16
+\]
+
+
+The flow configuration \( f^* \) represents the network's most efficient state, effectively balancing traffic across all links to minimize total congestion costs under the given constraints.
+
+\subsection*{Part (e)}
+
+The objective of Part (e) is to determine the \textit{Wardrop equilibrium flow} \( f^{(0)} \) for the network. At Wardrop equilibrium, no driver can reduce their travel time by changing routes, resulting in a balanced travel time across alternative paths.
+
+We model the Wardrop equilibrium using the following congestion cost function:
+
+\[
+\ \sum_{e \in E} \int_0^{f_e} \tau_e(s) \, \mathrm{d}s = \sum_{e \in E} \left( - l_e c_e \ln(c_e - f_e) + l_e c_e \ln(c_e) \right)
+\]
+
+\textbf{Results} of the Wardrop equilibrium calculation are as follows:
+
+\[
+\text{Wardrop Optimum Flow} \quad f^{(w)}: [6349.6, 6178.22, 2037.75, ..., 5162.7, 5162.7]
+\]
+\[
+\text{Wardrop Cost:} \quad 24341.24
+\]
+
+We then compute the \textit{Price of Anarchy (PoA)}, defined as the ratio of the Wardrop equilibrium cost to the social optimum cost from Part (d):
+
+\[
+\text{PoA} = \frac{\text{Wardrop Cost}}{\text{Optimal Cost}} = 1.0143
+\]
+
+When the PoA is 1, it indicates that the equilibrium flow is as efficient as the optimal solution. If the PoA is greater than 1, it implies some level of inefficiency in the network, as self-interested behavior leads to a higher cost than the social optimum. In the next part of the exercise, Part (f), we aim to correct this inefficiency using tolls.
+
+\subsection*{Part (f)}
+
+In Part (f), we aim to introduce tolls that align individual drivers’ route choices with the system optimum, achieving a socially optimal flow distribution across the network. Specifically, we determine tolls for each link \( e \) such that the total perceived cost at the Wardrop equilibrium corresponds to the system optimal flow \( f^* \).
+
+The toll on each link \( e \) is defined as:
+\[
+\omega_e = f^*_e \tau'_e(f^*)
+\]
+Adding these tolls to each link’s delay function ensures that each driver's perceived cost aligns with the system's social cost, leading to the desired optimal flow.
+
+The perceived cost at each edge is calculated by: 
+\[
+\text{Cost} = \tau_e(f_e) + \omega_e
+\]
+Our objective is to minimize the cumulative cost across the network, expressed as the integral of this perceived cost:
+\[
+\sum_{e \in E} \int_0^{f_e} \left( \tau_e(s) + \omega_e \right) \, \mathrm{d}s
+\]
+
+where \( \tau_e(s) \) was calculated in the previous part. \\
+
+Results obtained after solving for the Wardrop equilibrium under the computed tolls are as follows:
+\[
+\text{Wardrop equilibrium with tolls} \quad (f^{(\omega^*)}): [6373.15, 5665.33, 2904.44, ..., 4899.96, 4899.96]
+\]
+\[
+\text{Wardrop cost with tolls:} 23997.1625
+\]
+\[
+\text{PoA with tolls:} 1.0000
+\]
+
+These results indicate that the Wardrop equilibrium with tolls closely matches the system optimum flow and cost. The \textit{Price of Anarchy (PoA)} with tolls is almost 1, showing that the tolls effectively guide the flow towards the social optimum. This outcome demonstrates that tolls can be used as a policy tool to achieve efficient network usage by influencing individual route choices to minimize overall congestion costs.
+
+\subsection*{Part (g)}
+In this part, we redefine the system cost as the \textit{total additional travel time} compared to the travel time under free-flow conditions. This new cost function, represented as \( \tilde{\psi_e}(f_e) \), captures the delay induced by congestion relative to the baseline travel time. The objective is to determine the system optimal flow \( f^* \) and then introduce tolls such that the Wardrop equilibrium flow \( f^{(\omega^*)} \) coincides with this optimal flow. The new cost function is defined as follows:
+
+\[
+\tilde{\psi_e}(f_e) = f_e \left( \tau_e(f_e) - l_e \right)
+\]
+
+where \( \tau_e(f_e) = \frac{l_e}{1 - \frac{f_e}{c_e}} \) is the travel time on link \( e \), \( l_e \) is the free-flow travel time, and \( c_e \) is the capacity of the link. The total additional travel time across the network becomes:
+
+\[
+\text{New Cost Function} = \sum_{e \in E} \left( \frac{l_e c_e}{1 - \frac{f_e}{c_e}} - l_e c_e - l_e f_e \right)
+\]
+
+\textbf{Optimization Problem Setup:} 
+
+To find the system optimal flow under this new cost function, we formulate an optimization problem with the following objective:
+
+\[
+\text{Objective} = argmin  \sum_{e \in E} \left( \frac{l_e c_e}{1 - \frac{f_e}{c_e}} - l_e c_e - l_e f_e \right)
+\]
+
+subject to the constraints used in previous parts:
+
+\[
+Bf = \nu, \quad f \geq 0, \quad f \leq C
+\]
+
+\textbf{Results:} 
+The system optimal flow \( f^* \) and corresponding optimal cost were obtained as follows:
+
+\[
+\text{System Optimal Flow} (f^{*}): [6482.57, 5561.95, 3086.92, ..., 4905.74]
+\]
+\[
+\text{Optimal Cost:}  24044.69
+\]
+
+\subsubsection*{Toll Calculation:}
+
+To align the Wardrop equilibrium with the system optimum, we introduce tolls \( \omega^* \) based on the marginal costs. The toll on each link \( e \) is defined as:
+
+\[
+\omega_e = f^*_e \cdot \tilde{\tau}'_e(f^*) =  \frac{(f^*_e)^2}{(C_e-f^*_e)^2} - l_e
+\]
+
+where \( \tau'_e(f^*) = \frac{l_e c_e}{(c_e - f^*_e)^2} - l_e \) is the derivative of the travel time function with respect to the flow. This toll structure encourages users to distribute themselves across the network in a way that aligns with the system optimal flow.
+
+\textbf{Wardrop Equilibrium with Tolls:}
+
+After obtaining the toll vector, we follow the same procedure as in Part (f) to compute the Wardrop equilibrium flow \( f^{(\omega^*)} \) under the tolls.
+
+\[
+\text{Wardrop Equilibrium Flow with Tolls:} \quad f^{(\omega^*)}: [6380.96, 5391.92, 3289.93, 3289.87, ..., 4899.96]
+\]
+\[
+\text{Wardrop Cost with Tolls:} \quad 24057.26
+\]
+\[
+\text{PoA with tolls:} \quad 1.0005
+\]
+
+\end{verbatim}
+
+This PoA value close to 1 confirms that the Wardrop equilibrium under tolls achieves the system optimal flow, effectively minimizing the total additional travel time in the network.
+
+\end{document}
